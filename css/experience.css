@@ -1,0 +1,724 @@
+/* Page 4: Notched Frosted-Glass Clients & Reviews Showcase (Consistent #0b0908 + #F63B05 Theme) */
+.experience {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: #0b0908;
+  color: var(--color-cream);
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(32px, 5vh, 64px) clamp(24px, 4.4vw, 76px);
+  display: flex;
+  align-items: center;
+}
+
+.experience__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 68% 58%,
+      rgba(244, 58, 3, 0.24) 0%,
+      rgba(130, 22, 2, 0.14) 36%,
+      rgba(11, 9, 8, 0.96) 76%
+    ),
+    radial-gradient(
+      ellipse 42% 38% at 18% 22%,
+      rgba(244, 58, 3, 0.1) 0%,
+      transparent 72%
+    );
+}
+
+/* Faint Reference Grid Lines */
+.experience__grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(254, 249, 227, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(254, 249, 227, 0.038) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(circle at 60% 50%, #000 35%, transparent 92%);
+  -webkit-mask-image: radial-gradient(circle at 60% 50%, #000 35%, transparent 92%);
+}
+
+.experience__grunge {
+  position: absolute;
+  inset: -48px;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("../assets/grunge-noise.png");
+  background-size: 460px 460px;
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.34;
+  animation: grungeJitter 0.42s steps(1) infinite;
+}
+
+/* Depth-blurred ambient floating shapes matching reference bokeh */
+.exp-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.exp-ambient__blob {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.exp-ambient__blob--top {
+  right: 12%;
+  top: 10%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 59, 5, 0.28), transparent 70%);
+  filter: blur(18px);
+}
+
+.exp-ambient__blob--right {
+  right: 2.2%;
+  top: 40%;
+  font-size: 56px;
+  color: rgba(254, 249, 227, 0.22);
+  filter: blur(7px);
+  transform: rotate(-16deg);
+}
+
+.exp-ambient__blob--bottom {
+  right: 24%;
+  bottom: -14px;
+  font-size: 74px;
+  color: rgba(246, 59, 5, 0.28);
+  filter: blur(10px);
+  transform: rotate(12deg);
+}
+
+.experience__container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(320px, 44%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4.8vw, 76px);
+}
+
+/* Left Column: Title + Stats + 6-Client Switcher */
+.experience__left {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vh, 30px);
+}
+
+.experience__title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.experience__meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.experience.is-revealed .experience__meta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.experience__meta-count {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 30px);
+  line-height: 1;
+  color: #f63b05;
+  letter-spacing: 0.04em;
+}
+
+.experience__meta-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(10px, 0.78vw, 12px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(254, 249, 227, 0.58);
+}
+
+.experience__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.3vw, 68px);
+  line-height: 0.94;
+  letter-spacing: 0.014em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.experience__title-script {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.72em;
+  text-transform: lowercase;
+  letter-spacing: -0.02em;
+  color: #ff9c73;
+  margin-right: 0.08em;
+}
+
+.experience.is-revealed .experience__title .kline__inner {
+  transform: translate3d(0, 0, 0) skewY(0deg);
+  opacity: 1;
+  filter: blur(0px);
+}
+
+.experience__accent {
+  color: #f63b05;
+  display: inline-block;
+}
+
+/* 4 Clean Open Metrics */
+.experience__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: clamp(12px, 1.8vw, 24px);
+  padding: 12px 0;
+  border-top: 1px solid rgba(254, 249, 227, 0.1);
+  border-bottom: 1px solid rgba(254, 249, 227, 0.1);
+}
+
+.exp-kpi {
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.55s ease calc(var(--k-i, 0) * 85ms),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--k-i, 0) * 85ms);
+}
+
+.experience.is-revealed .exp-kpi {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.exp-kpi__num {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 38px);
+  line-height: 1;
+  color: #f63b05;
+  letter-spacing: 0.02em;
+}
+
+.exp-kpi__label {
+  margin-top: 4px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.25;
+  color: rgba(254, 249, 227, 0.66);
+}
+
+/* Compact 2x3 Client Roster Pills */
+.exp-roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.65s ease 0.22s,
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+}
+
+.experience.is-revealed .exp-roster {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.exp-roster__item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(254, 249, 227, 0.11);
+  background: rgba(24, 17, 15, 0.66);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  text-align: left;
+  color: var(--color-cream);
+  transition:
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s ease;
+}
+
+.exp-roster__item:hover {
+  border-color: rgba(246, 59, 5, 0.55);
+  background: rgba(246, 59, 5, 0.1);
+  transform: translateY(-2px);
+}
+
+.exp-roster__item.is-active {
+  border-color: #f63b05;
+  background: rgba(246, 59, 5, 0.16);
+  box-shadow: 0 10px 26px rgba(246, 59, 5, 0.16);
+}
+
+.exp-roster__avatar {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(254, 249, 227, 0.22);
+  background: #0b0908;
+}
+
+.exp-roster__item.is-active .exp-roster__avatar {
+  border-color: #f63b05;
+}
+
+.exp-roster__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  forced-color-adjust: none;
+}
+
+.exp-roster__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exp-roster__name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--color-cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exp-roster__role {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: rgba(254, 249, 227, 0.58);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right Column: Signature Notched Frosted-Glass Review Card */
+.experience__right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.16s,
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
+}
+
+.experience.is-revealed .experience__right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.exp-glass-wrap {
+  position: relative;
+  width: min(100%, 560px);
+  padding-top: 22px;
+  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.85));
+}
+
+/* Top-Right Notch Floating Heart Button */
+.exp-notch-heart {
+  position: absolute;
+  top: 0;
+  right: 72px;
+  z-index: 6;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 59, 5, 0.52);
+  background: rgba(28, 19, 17, 0.92);
+  backdrop-filter: blur(12px);
+  color: rgba(254, 249, 227, 0.72);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.72);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.exp-notch-heart svg {
+  width: 21px;
+  height: 21px;
+}
+
+.exp-notch-heart:hover,
+.exp-notch-heart.is-liked {
+  color: #f63b05;
+  border-color: #f63b05;
+  background: rgba(246, 59, 5, 0.18);
+  transform: scale(1.08);
+}
+
+/* Smooth Double-Notch Cutout Card matching uploaded reference */
+.exp-glass-card {
+  position: relative;
+  min-height: clamp(430px, 56svh, 520px);
+  border-radius: 34px;
+  padding: clamp(30px, 4.2vh, 46px) clamp(28px, 3.2vw, 44px) clamp(26px, 3.4vh, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(
+      380px circle at var(--mx, 30%) var(--my, 80%),
+      rgba(246, 59, 5, 0.28) 0%,
+      rgba(162, 54, 22, 0.15) 45%,
+      rgba(34, 24, 21, 0.68) 100%
+    );
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(246, 59, 5, 0.18);
+  -webkit-mask-image:
+    radial-gradient(circle 34px at calc(100% - 96px) 0px, transparent 98%, #000 100%),
+    radial-gradient(circle 24px at 100% calc(100% - 118px), transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 34px at calc(100% - 96px) 0px, transparent 98%, #000 100%),
+    radial-gradient(circle 24px at 100% calc(100% - 118px), transparent 98%, #000 100%);
+  mask-composite: intersect;
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.exp-glass-card__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: 20px;
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
+}
+
+.exp-glass-wrap.is-switching .exp-glass-card__content {
+  opacity: 0.14;
+  transform: translate3d(0, 10px, 0);
+  filter: blur(5px);
+}
+
+.exp-glass-card__orb {
+  position: absolute;
+  right: -12px;
+  bottom: -16px;
+  z-index: 1;
+  width: 118px;
+  height: 118px;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+/* Inside Notched Glass Card */
+.exp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 76px;
+}
+
+.exp-card-head__logo {
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  forced-color-adjust: none;
+  border: 2px solid #f63b05;
+  background: #0b0908;
+  box-shadow: 0 0 0 4px rgba(246, 59, 5, 0.14);
+}
+
+.exp-card-head__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.exp-card-head__name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(18px, 1.55vw, 23px);
+  line-height: 1.15;
+  color: var(--color-cream);
+}
+
+.exp-card-head__role {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.3;
+  color: rgba(254, 249, 227, 0.72);
+}
+
+.exp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exp-card-quote {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.48;
+  color: rgba(255, 252, 244, 0.96);
+}
+
+.exp-card-summary {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(254, 249, 227, 0.68);
+}
+
+/* Signature Star Rating Pill */
+.exp-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.exp-star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f63b05;
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.exp-card-source {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(254, 249, 227, 0.58);
+}
+
+/* Bottom Circular Outline Buttons matching reference */
+.exp-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 68px;
+}
+
+.exp-card-circles {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.exp-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(254, 249, 227, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(254, 249, 227, 0.86);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.exp-circle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.exp-circle-btn:hover,
+.exp-circle-btn.is-active {
+  border-color: #f63b05;
+  color: #f63b05;
+  background: rgba(246, 59, 5, 0.14);
+  transform: translateY(-1px);
+}
+
+.exp-proof-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 59, 5, 0.65);
+  background: rgba(246, 59, 5, 0.16);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.exp-proof-pill:hover {
+  background: #f63b05;
+  transform: translateY(-1px);
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 1024px) {
+  .experience__container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .exp-glass-wrap {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .experience {
+    padding: 74px 16px 56px;
+  }
+
+  .experience__kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+
+  .exp-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .exp-roster__item {
+    padding: 8px 9px;
+    gap: 8px;
+  }
+
+  .exp-roster__avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .exp-roster__name {
+    font-size: 11.5px;
+  }
+
+  .exp-roster__role {
+    font-size: 10px;
+  }
+
+  .exp-glass-card {
+    min-height: 350px;
+    border-radius: 26px;
+    padding: 24px 18px 22px;
+    -webkit-mask-image:
+      radial-gradient(circle 30px at calc(100% - 76px) 0px, transparent 98%, #000 100%),
+      radial-gradient(circle 20px at 100% calc(100% - 94px), transparent 98%, #000 100%);
+    mask-image:
+      radial-gradient(circle 30px at calc(100% - 76px) 0px, transparent 98%, #000 100%),
+      radial-gradient(circle 20px at 100% calc(100% - 94px), transparent 98%, #000 100%);
+  }
+
+  .exp-notch-heart {
+    right: 54px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .exp-card-head {
+    padding-right: 58px;
+    gap: 10px;
+  }
+
+  .exp-card-head__logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .exp-card-quote {
+    font-size: 15px;
+    line-height: 1.46;
+  }
+
+  .exp-card-actions {
+    padding-right: 42px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .exp-circle-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .exp-proof-pill {
+    font-size: 10.5px;
+    padding: 6px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience__grunge {
+    animation: none;
+  }
+
+  .experience__meta,
+  .exp-kpi,
+  .exp-roster,
+  .experience__right,
+  .experience .kline__inner {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

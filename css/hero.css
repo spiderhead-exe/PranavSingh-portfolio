@@ -1,0 +1,901 @@
+.hero {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: transparent;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #f43a03;
+  opacity: var(--hero-bg-opacity, 1);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Restored signature vibrant orange-red grunge ember backdrop on Page 1 */
+.hero__glow {
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--mx, 50%) var(--my, 46%),
+      rgba(255, 118, 42, 0.58) 0%,
+      rgba(244, 58, 3, 0.16) 36%,
+      rgba(155, 18, 0, 0.52) 82%,
+      rgba(108, 10, 0, 0.72) 100%
+    ),
+    radial-gradient(
+      ellipse 70% 55% at 22% 24%,
+      rgba(255, 96, 26, 0.36) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 65% 60% at 80% 76%,
+      rgba(128, 14, 0, 0.45) 0%,
+      transparent 70%
+    );
+  opacity: var(--hero-bg-opacity, 1);
+  animation: glowDrift 11s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* Procedural kinetic motion-graphics & ember particle canvas */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: var(--hero-bg-opacity, 1);
+  pointer-events: none;
+}
+
+/* Subtle animated mottled grunge texture (frame-by-frame stepped grain) */
+.hero__grunge {
+  position: absolute;
+  inset: -48px;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("../assets/grunge-noise.png");
+  background-size: 460px 460px;
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: calc(0.76 * var(--hero-bg-opacity, 1));
+  animation: grungeJitter 0.42s steps(1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Top metadata bar aligned cleanly beside fixed center glass nav */
+.hero__topbar {
+  position: absolute;
+  top: clamp(20px, 3vh, 32px);
+  left: clamp(20px, 4.2vw, 72px);
+  right: clamp(20px, 4.2vw, 72px);
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  opacity: var(--hero-ui-opacity, 1);
+  transform: translate3d(0, var(--hero-ui-shift, 0px), 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(10px, 0.82vw, 12.5px);
+  line-height: 1.05;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(254, 249, 227, 0.86);
+  text-shadow: 0 3px 14px rgba(40, 4, 0, 0.45);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero__identity span:last-child {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.05vw, 34px);
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  color: var(--color-cream);
+}
+
+.hero__identity--left {
+  text-align: left;
+  animation: textRiseIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+}
+
+.hero__identity--right {
+  text-align: right;
+  animation: textRiseIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+
+.hero__since {
+  position: absolute;
+  left: 50%;
+  top: clamp(50px, 6.4vh, 62px);
+  transform: translate3d(-50%, 18px, 0);
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.3vw, 20px);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  text-shadow: 0 2px 12px rgba(45, 6, 0, 0.45);
+  white-space: nowrap;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: sinceRiseIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
+}
+
+/* Giant PORTFOLIO display wordmark lifted clear above intro card */
+.hero__wordmark {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 22vh;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: wordmarkRiseIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+.hero__wordmark-text {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(82px, 23.2vw, 420px);
+  line-height: 0.82;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  white-space: nowrap;
+  text-align: center;
+  opacity: var(--hero-ui-opacity, 1);
+  transform: scaleY(1.06) translate3d(var(--px, 0px), calc(var(--py, 0px) + var(--hero-ui-shift, 0px)), 0);
+  will-change: transform, opacity;
+
+  -webkit-mask-image: url("../assets/text-grunge.png");
+  mask-image: url("../assets/text-grunge.png");
+  -webkit-mask-size: 28vw auto;
+  mask-size: 28vw auto;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+/* Centered portrait sized cleanly below SINCE 2024 so head has open breathing sky */
+.hero__portrait-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 3;
+  height: clamp(340px, 76svh, 80svh);
+  aspect-ratio: 682 / 519;
+  opacity: var(--hero-portrait-opacity, 1);
+  transform-origin: center bottom;
+  transform: translate3d(
+      calc(-50% + var(--px, 0px) + var(--portrait-morph-x, 0px)),
+      calc(var(--py, 0px) + var(--portrait-morph-y, 0px)),
+      0
+    )
+    scale(var(--portrait-morph-scale, 1));
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero__portrait-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: portraitReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+
+.hero__portrait-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.hero__portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.hero__portrait-look {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transform-origin: center bottom;
+  transform: scale(0.94, 1.04) translate3d(0, 12px, 0);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.hero__portrait-look.is-leaving {
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.93, 1.04) translate3d(0, 10px, 0);
+  transition: opacity 0.1s ease, transform 0.11s ease;
+}
+
+.hero__portrait-look.is-active {
+  z-index: 2;
+  opacity: 1;
+  animation: heroLookBounce 0.54s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__portrait-look.is-base-sync {
+  z-index: 2;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.22s ease;
+}
+
+@keyframes heroLookBounce {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.955, 1.035);
+  }
+  36% {
+    opacity: 1;
+    transform: scale(1.03, 0.968);
+  }
+  66% {
+    opacity: 1;
+    transform: scale(0.988, 1.014);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(1.006, 0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+}
+
+/* Bottom-left intro copy cleanly set over orange backdrop without brown box */
+.hero__bio {
+  position: absolute;
+  left: clamp(20px, 3vw, 52px);
+  bottom: clamp(20px, 4.2vh, 42px);
+  z-index: 4;
+  margin: 0;
+  width: clamp(220px, 19.5vw, 290px);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: textRiseIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
+}
+
+.hero__bio-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  opacity: var(--hero-ui-opacity, 1);
+  transform: translate3d(0, var(--hero-ui-shift, 0px), 0);
+  will-change: transform, opacity;
+}
+
+.hero__bio-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(254, 249, 227, 0.16);
+  border: 1px solid rgba(254, 249, 227, 0.32);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.hero__bio-lead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(15px, 1.25vw, 20px);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--color-cream);
+  text-shadow: 0 2px 14px rgba(85, 10, 0, 0.35);
+}
+
+.hero__bio-accent {
+  color: #fffdf5;
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: rgba(254, 249, 227, 0.55);
+  text-underline-offset: 4px;
+}
+
+.hero__bio-sub {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(11.5px, 0.88vw, 13px);
+  line-height: 1.4;
+  color: rgba(254, 249, 227, 0.88);
+}
+
+/* Top-Center Crystal-Frosted Social Handles Pill (fades cleanly as glass navbar reveals) */
+.hero__socials {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translate3d(-50%, 16px, 0);
+  z-index: 6;
+  max-width: calc(100vw - 260px);
+  opacity: 0;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  animation: sinceRiseIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+  transition: opacity 0.24s ease, transform 0.28s ease;
+}
+
+.hero__socials.is-hidden-scroll {
+  pointer-events: none;
+  opacity: 0 !important;
+  transform: translate3d(-50%, -12px, 0) !important;
+}
+
+.hero__socials-inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(254, 249, 227, 0.11);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(254, 249, 227, 0.3);
+  box-shadow: 0 10px 28px rgba(95, 14, 0, 0.24);
+  opacity: var(--hero-ui-opacity, 1);
+  transform: translate3d(0, var(--hero-ui-shift, 0px), 0);
+  will-change: transform, opacity;
+}
+
+.hero__social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(254, 249, 227, 0.08);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero__social-btn svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex: 0 0 auto;
+  color: var(--color-cream);
+}
+
+.hero__social-handle {
+  font-weight: 600;
+  font-size: 11.5px;
+  color: inherit;
+}
+
+.hero__social-btn:hover {
+  background: var(--color-cream);
+  color: #0b0908;
+  transform: translateY(-1px);
+}
+
+.hero__social-btn:hover svg {
+  color: #f43a03;
+}
+
+.hero__social-btn--accent {
+  background: rgba(254, 249, 227, 0.2);
+  border-color: rgba(254, 249, 227, 0.42);
+}
+
+/* Bottom-Right Slim 1-Column Multi-Role Switcher (clears portrait shoulder completely!) */
+.hero__roles {
+  position: absolute;
+  right: clamp(18px, 2.6vw, 40px);
+  bottom: clamp(20px, 3.8vh, 38px);
+  z-index: 6;
+  width: clamp(190px, 16.5vw, 232px);
+  opacity: 0;
+  pointer-events: auto;
+  will-change: transform, opacity;
+  animation: textRiseIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1.02s forwards;
+}
+
+.hero__roles.is-hidden-scroll {
+  pointer-events: none;
+}
+
+.hero__roles-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  opacity: var(--hero-ui-opacity, 1);
+  transform: translate3d(0, var(--hero-ui-shift, 0px), 0);
+  will-change: transform, opacity;
+}
+
+.hero__roles-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.hero__roles-kicker {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(254, 249, 227, 0.88);
+}
+
+.hero__role-reset {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(254, 249, 227, 0.34);
+  background: rgba(254, 249, 227, 0.12);
+  backdrop-filter: blur(12px);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero__role-reset:hover,
+.hero__role-reset.is-active {
+  border-color: var(--color-cream);
+  background: var(--color-cream);
+  color: #0b0908;
+}
+
+.hero__roles-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero__role-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 14px;
+  border: 1px solid rgba(254, 249, 227, 0.28);
+  background: rgba(254, 249, 227, 0.11);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  color: var(--color-cream);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(95, 14, 0, 0.2);
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.24s ease;
+}
+
+.hero__role-btn:hover {
+  border-color: var(--color-cream);
+  background: rgba(254, 249, 227, 0.24);
+  transform: translateX(-3px);
+}
+
+.hero__role-btn.is-active {
+  border-color: var(--color-cream);
+  background: var(--color-cream);
+  color: #0b0908;
+  box-shadow: 0 12px 28px rgba(45, 6, 0, 0.35);
+  transform: translateX(-4px);
+}
+
+.hero__role-icon {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(254, 249, 227, 0.18);
+  border: 1px solid rgba(254, 249, 227, 0.38);
+  color: var(--color-cream);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hero__role-btn.is-active .hero__role-icon {
+  background: #f43a03;
+  border-color: #f43a03;
+  color: var(--color-cream);
+  transform: scale(1.06);
+}
+
+.hero__role-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hero__role-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hero__role-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.18;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.hero__role-tag {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 9.5px;
+  line-height: 1.2;
+  color: rgba(254, 249, 227, 0.78);
+  white-space: nowrap;
+}
+
+.hero__role-btn.is-active .hero__role-tag {
+  color: rgba(11, 9, 8, 0.68);
+}
+
+@keyframes textRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sinceRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wordmarkRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes catRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes portraitReveal {
+  0% {
+    opacity: 0.08;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+    filter: saturate(1.35) brightness(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: saturate(1) brightness(1);
+  }
+}
+
+@keyframes glowDrift {
+  0% {
+    transform: scale(1) translate3d(-1.5%, -1%, 0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.04) translate3d(1.5%, 1.2%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.02) translate3d(-0.8%, 1.8%, 0);
+    opacity: 0.94;
+  }
+}
+
+@keyframes grungeJitter {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-14px, 8px, 0); }
+  40% { transform: translate3d(10px, -12px, 0); }
+  60% { transform: translate3d(-8px, -10px, 0); }
+  80% { transform: translate3d(12px, 14px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Tablet & narrow landscape adjustments */
+@media (max-width: 1024px) {
+  .hero__wordmark {
+    padding-bottom: 18vh;
+  }
+
+  .hero__wordmark-text {
+    font-size: clamp(72px, 23vw, 240px);
+  }
+
+  .hero__portrait-wrap {
+    height: clamp(320px, 72svh, 78svh);
+  }
+
+  .hero__bio {
+    bottom: clamp(20px, 5vh, 52px);
+    max-width: 240px;
+    font-size: clamp(12px, 1.5vw, 15px);
+  }
+}
+
+/* Mobile portrait layout */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero__topbar {
+    top: 12px;
+    left: 16px;
+    right: 16px;
+  }
+
+  .hero__identity {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero__identity span:last-child {
+    font-size: 17px;
+  }
+
+  .hero__since {
+    top: 6px;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__socials {
+    top: 52px;
+    max-width: calc(100% - 10px);
+  }
+
+  .hero__socials-inner {
+    padding: 3px 5px;
+    gap: 3px;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hero__socials-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero__social-btn {
+    padding: 3.5px 5.5px;
+    gap: 3.5px;
+    flex-shrink: 0;
+  }
+
+  .hero__social-btn svg {
+    width: 10.5px;
+    height: 10.5px;
+  }
+
+  .hero__social-handle {
+    font-size: 8.4px;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__wordmark {
+    align-items: flex-start;
+    padding-top: 96px;
+    padding-bottom: 0;
+  }
+
+  .hero__wordmark-text {
+    font-size: clamp(64px, 21.5vw, 118px);
+    -webkit-mask-size: 46vw auto;
+    mask-size: 46vw auto;
+  }
+
+  .hero__bio {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: 192px;
+    bottom: auto;
+    text-align: center;
+  }
+
+  .hero__bio-inner {
+    align-items: center;
+    padding: 0;
+    gap: 3px;
+  }
+
+  .hero__bio-kicker {
+    align-self: center;
+    font-size: 9px;
+    padding: 2px 8px;
+  }
+
+  .hero__bio-lead {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .hero__bio-sub {
+    font-size: 11px;
+  }
+
+  .hero__portrait-wrap {
+    height: clamp(230px, 42svh, 390px);
+    width: auto;
+    max-width: none;
+    bottom: 132px;
+  }
+
+  .hero__roles {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    bottom: 10px;
+  }
+
+  .hero__roles-inner {
+    padding: 8px 9px;
+    gap: 5px;
+    border-radius: 16px;
+  }
+
+  .hero__roles-kicker {
+    font-size: 9px;
+  }
+
+  .hero__role-reset {
+    padding: 3px 9px;
+    font-size: 10px;
+  }
+
+  .hero__roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .hero__role-btn {
+    padding: 5px 7px;
+    gap: 6px;
+  }
+
+  .hero__role-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero__role-name {
+    font-size: 11px;
+  }
+
+  .hero__role-tag {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  .hero__wordmark {
+    padding-top: 84px;
+  }
+
+  .hero__bio {
+    top: 168px;
+  }
+
+  .hero__portrait-wrap {
+    height: clamp(200px, 36svh, 300px);
+    bottom: 124px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    position: relative;
+  }
+
+  .hero__glow,
+  .hero__grunge,
+  .hero__identity--left,
+  .hero__identity--right,
+  .hero__since,
+  .hero__wordmark,
+  .hero__portrait-stage,
+  .hero__bio,
+  .hero__socials,
+  .hero__roles {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .hero__since {
+    transform: translateX(-50%);
+  }
+}

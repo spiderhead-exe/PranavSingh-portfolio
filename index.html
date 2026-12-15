@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="darkreader-lock" />
+  <title>Pranav Singh — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css?v=12" />
+  <link rel="stylesheet" href="css/hero.css?v=17" />
+  <link rel="stylesheet" href="css/arsenal.css?v=16" />
+  <link rel="stylesheet" href="css/work.css?v=16" />
+  <link rel="stylesheet" href="css/experience.css?v=6" />
+  <link rel="stylesheet" href="css/contact.css?v=3" />
+</head>
+<body>
+  <!-- Fixed Frosted-Glass Navigation Bar -->
+  <nav class="glass-nav" id="glass-nav" aria-label="Portfolio sections">
+    <div class="glass-nav__inner">
+      <button type="button" class="glass-nav__link is-active" data-nav="hero">Home</button>
+      <button type="button" class="glass-nav__link" data-nav="arsenal">Arsenal</button>
+      <button type="button" class="glass-nav__link" data-nav="work">Work</button>
+      <button type="button" class="glass-nav__link" data-nav="experience">Reviews</button>
+      <button type="button" class="glass-nav__link glass-nav__link--cta" data-nav="contact">Hire Me</button>
+    </div>
+  </nav>
+
+  <main id="app">
+    <div class="portfolio-stage" id="portfolio-stage">
+      <div class="portfolio-stage__sticky">
+        <!-- PAGE 1: HERO -->
+        <section class="hero" id="hero" aria-label="Pranav Singh Portfolio Hero">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <canvas class="hero__canvas" id="hero-bg-canvas" aria-hidden="true"></canvas>
+          <div class="hero__grunge" aria-hidden="true"></div>
+
+          <header class="hero__topbar">
+            <div class="hero__identity hero__identity--left">
+              <span>PRANAV</span>
+              <span>SINGH&rsquo;S</span>
+            </div>
+
+            <div class="hero__since">SINCE 2024</div>
+
+            <div class="hero__identity hero__identity--right">
+              <span>AKA</span>
+              <span>SPIDERHEAD&rsquo;S</span>
+            </div>
+          </header>
+
+          <h1 class="hero__wordmark" aria-label="Portfolio">
+            <span class="hero__wordmark-text" data-parallax="-12">PORTFOLIO</span>
+          </h1>
+
+          <div class="hero__portrait-wrap" id="hero-portrait-wrap" data-parallax="8">
+            <div class="hero__portrait-stage">
+              <div class="hero__portrait-inner" id="hero-portrait-inner">
+                <img
+                  class="hero__portrait hero__portrait-look is-active"
+                  data-look="normal"
+                  src="assets/portrait.png"
+                  alt="Illustrated portrait of Pranav Singh"
+                  draggable="false"
+                />
+                <img
+                  class="hero__portrait hero__portrait-look"
+                  data-look="editor"
+                  src="assets/portrait-editor.png?v=2"
+                  alt="Pranav Singh as a caffeinated Video Editor with headphones"
+                  draggable="false"
+                />
+                <img
+                  class="hero__portrait hero__portrait-look"
+                  data-look="strategist"
+                  src="assets/portrait-strategist.png?v=2"
+                  alt="Pranav Singh as a scheming Content Strategist with marker"
+                  draggable="false"
+                />
+                <img
+                  class="hero__portrait hero__portrait-look"
+                  data-look="designer"
+                  src="assets/portrait-designer.png?v=3"
+                  alt="Pranav Singh as a Graphic Designer with beret and stylus"
+                  draggable="false"
+                />
+                <img
+                  class="hero__portrait hero__portrait-look"
+                  data-look="social"
+                  src="assets/portrait-social.png?v=2"
+                  alt="Pranav Singh as a hyped Social Media Manager winking with peace sign"
+                  draggable="false"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__bio">
+            <div class="hero__bio-inner">
+              <span class="hero__bio-kicker">CREATIVE DIRECTOR &amp; EDITOR</span>
+              <p class="hero__bio-lead">
+                I cut raw footage into <span class="hero__bio-accent">scroll-stopping stories.</span>
+              </p>
+              <span class="hero__bio-sub">10M+ views for creators &amp; brands.</span>
+            </div>
+          </div>
+
+          <!-- Top-Center Social Handles Pill (fades cleanly as glass navbar reveals on scroll) -->
+          <nav class="hero__socials" aria-label="Social links and handles">
+            <div class="hero__socials-inner">
+              <a class="hero__social-btn" href="mailto:spiderhead798@gmail.com" aria-label="Email spiderhead798@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3" />
+                  <path d="M2 7l10 6 10-6" />
+                </svg>
+                <span class="hero__social-handle">spiderhead798@gmail.com</span>
+              </a>
+              <a class="hero__social-btn hero__social-btn--accent" href="https://www.fiverr.com/s/ZmX8dgY" target="_blank" rel="noopener noreferrer" aria-label="Fiverr @spiderhead">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span class="hero__social-handle">Fiverr &middot; @spiderhead</span>
+              </a>
+              <a class="hero__social-btn" href="https://www.linkedin.com/in/spiderhead" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn in/spiderhead">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span class="hero__social-handle">in/spiderhead</span>
+              </a>
+            </div>
+          </nav>
+
+          <!-- Bottom-Right Interactive Multi-Role Switcher Dock -->
+          <div class="hero__roles" id="hero-role-dock" aria-label="Switch Pranav's creative role">
+            <div class="hero__roles-inner">
+              <div class="hero__roles-head">
+                <span class="hero__roles-kicker">SWITCH MY ROLE</span>
+                <button type="button" class="hero__role-reset is-active" data-role-idx="0" aria-pressed="true">Base</button>
+              </div>
+              <div class="hero__roles-grid">
+                <button type="button" class="hero__role-btn" data-role-idx="1" aria-pressed="false">
+                  <span class="hero__role-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M7 7l2.5-4M14 7l2.5-4"/><polygon points="10 13.5 15 16 10 18.5" fill="currentColor" stroke="none"/></svg>
+                  </span>
+                  <span class="hero__role-copy">
+                    <span class="hero__role-name">Video Editor</span>
+                    <span class="hero__role-tag">Retention Cuts</span>
+                  </span>
+                </button>
+
+                <button type="button" class="hero__role-btn" data-role-idx="2" aria-pressed="false">
+                  <span class="hero__role-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M15 9l5-5M17 4h3v3"/></svg>
+                  </span>
+                  <span class="hero__role-copy">
+                    <span class="hero__role-name">Content Strategist</span>
+                    <span class="hero__role-tag">Hooks &amp; Growth</span>
+                  </span>
+                </button>
+
+                <button type="button" class="hero__role-btn" data-role-idx="3" aria-pressed="false">
+                  <span class="hero__role-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 10-3 7H9L6 13 12 3z"/><path d="M12 3v8"/><circle cx="12" cy="13" r="1.5" fill="currentColor" stroke="none"/></svg>
+                  </span>
+                  <span class="hero__role-copy">
+                    <span class="hero__role-name">Graphic Designer</span>
+                    <span class="hero__role-tag">High-CTR Art</span>
+                  </span>
+                </button>
+
+                <button type="button" class="hero__role-btn" data-role-idx="4" aria-pressed="false">
+                  <span class="hero__role-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7.5L10 10M17 7.5L14 10M7 16.5L10 14M17 16.5L14 14"/></svg>
+                  </span>
+                  <span class="hero__role-copy">
+                    <span class="hero__role-name">Social Manager</span>
+                    <span class="hero__role-tag">Scale &amp; Calendars</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: MY CREATIVE ARSENAL (CONSISTENT GRUNGE-EDITORIAL + CEL-SHADED CABLE RIG) -->
+        <section class="arsenal" id="arsenal" aria-label="My Creative Arsenal">
+          <div class="arsenal__backdrop" aria-hidden="true"></div>
+          <div class="arsenal__grid-bg" aria-hidden="true"></div>
+          <canvas class="arsenal__bg-canvas" id="arsenal-bg-canvas" aria-hidden="true"></canvas>
+          <div class="arsenal__grunge" aria-hidden="true"></div>
+
+          <div class="arsenal__stage" id="arsenal-stage">
+            <!-- Bold Grunge Title styled after reference image & Page 1 PORTFOLIO -->
+            <header class="arsenal__title-wrap" aria-hidden="false">
+              <div class="arsenal__meta-tag">
+                <span class="arsenal__meta-count" id="arsenal-skill-count">00</span>
+                <span class="arsenal__meta-slash">/ 06 SKILLS</span>
+              </div>
+              <h2 class="arsenal__title">
+                <span class="arsenal__title-line arsenal__title-line--circled">
+                  <span class="kline" style="--k-i: 0;"><span class="kline__inner"><span class="arsenal__title-grunge">MY CREATIVE</span></span></span>
+                  <svg class="arsenal__oval-loop" viewBox="0 0 360 118" fill="none" aria-hidden="true">
+                    <ellipse
+                      cx="180"
+                      cy="59"
+                      rx="168"
+                      ry="48"
+                      transform="rotate(-3.5 180 59)"
+                      stroke="#f63b05"
+                      stroke-width="4.2"
+                      stroke-linecap="round"
+                    />
+                    <ellipse
+                      cx="182"
+                      cy="62"
+                      rx="163"
+                      ry="44"
+                      transform="rotate(-1.5 182 62)"
+                      stroke="#f63b05"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      opacity="0.9"
+                    />
+                  </svg>
+                </span>
+                <span class="arsenal__title-line arsenal__title-line--main">
+                  <span class="kline" style="--k-i: 1;"><span class="kline__inner"><span class="arsenal__title-grunge">ARSENAL</span></span></span>
+                </span>
+              </h2>
+            </header>
+
+            <!-- Open Editorial Tap Prompt + Curved Pointer toward Forehead (no box bg, zero portrait overlap) -->
+            <button
+              type="button"
+              class="arsenal__tap-prompt"
+              id="arsenal-tap-prompt"
+              aria-label="Tap forehead to unlock what's inside"
+            >
+              <span class="arsenal__tap-copy">
+                <span class="arsenal__tap-eyebrow">
+                  <span class="arsenal__tap-dot" aria-hidden="true"></span>
+                  TAP FOREHEAD
+                </span>
+                <span class="arsenal__tap-label">
+                  Tap to unlock<br />
+                  <em class="arsenal__tap-accent">what&rsquo;s inside</em>
+                </span>
+              </span>
+              <svg class="arsenal__tap-arrow" viewBox="0 0 132 54" fill="none" aria-hidden="true">
+                <path
+                  d="M6 38 C42 22, 82 14, 122 14"
+                  stroke="#f63b05"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-dasharray="5 5"
+                />
+                <path
+                  d="M111 7 L125 14 L112 23"
+                  stroke="#f63b05"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <!-- Cel-Shaded Comic-Ink Wires Layer (Head Suspension Harness + 6 Bundled Skill Cables) -->
+            <svg
+              class="arsenal__wires"
+              id="arsenal-wires"
+              viewBox="0 0 1440 810"
+              preserveAspectRatio="xMidYMax meet"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f63b05" stop-opacity="0.72" />
+                  <stop offset="52%" stop-color="#9e2002" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#0b0908" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="skullRimGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#141110" />
+                  <stop offset="50%" stop-color="#2e1812" />
+                  <stop offset="100%" stop-color="#141110" />
+                </linearGradient>
+                <!-- Hand-drawn comic ink outline edge displacement -->
+                <filter id="comicInkEdge" x="-8%" y="-8%" width="116%" height="116%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="2" seed="7" result="inkNoise" />
+                  <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+
+              <!-- Transparent Open Skull Cavity + Sleek Cross-Section Cut Rims & Junction Box -->
+              <g class="arsenal__cavity">
+                <ellipse cx="715" cy="264" rx="185" ry="78" fill="url(#coreGlow)" />
+                <!-- Sleek 3D Cut Cross-Section Rims on Lower & Upper Skull Edges (gap between is 100% transparent) -->
+                <ellipse cx="715" cy="322" rx="164" ry="12" fill="url(#skullRimGrad)" stroke="#080707" stroke-width="3.5" />
+                <ellipse cx="715" cy="322" rx="162" ry="10.5" fill="none" stroke="#f63b05" stroke-width="2" stroke-opacity="0.82" />
+                <ellipse cx="715" cy="202" rx="162" ry="11" fill="url(#skullRimGrad)" stroke="#080707" stroke-width="3.5" />
+                <ellipse cx="715" cy="202" rx="160" ry="9.5" fill="none" stroke="#f63b05" stroke-width="2" stroke-opacity="0.78" />
+              </g>
+
+              <!-- Dynamic JS-driven cel-shaded head suspension harness & 6 bundled skill cables -->
+              <g class="arsenal__head-cables" id="arsenal-head-cables" filter="url(#comicInkEdge)"></g>
+
+              <!-- Illustrated Mechanical Junction Core matching comic reference image -->
+              <g class="arsenal__cavity" filter="url(#comicInkEdge)">
+                <!-- Chunky cel-shaded charcoal box with bold ink edge -->
+                <rect x="658" y="230" width="114" height="64" rx="11" fill="#2e2b2a" stroke="#070606" stroke-width="5.5" />
+                <!-- Crisp flat two-tone cel diagonal bevel highlight -->
+                <path d="M663 235 H767 V248 L663 282 Z" fill="#4f4a48" />
+                <rect x="665" y="237" width="100" height="50" rx="7" fill="none" stroke="#070606" stroke-width="2" />
+                <!-- Side control seam & round comic button dial -->
+                <line x1="744" y1="234" x2="744" y2="290" stroke="#070606" stroke-width="3" />
+                <circle cx="756" cy="262" r="7" fill="#635d5a" stroke="#070606" stroke-width="2.8" />
+                <!-- Corner ink rivets -->
+                <circle cx="672" cy="244" r="2.8" fill="#070606" />
+                <circle cx="734" cy="244" r="2.8" fill="#070606" />
+                <circle cx="672" cy="280" r="2.8" fill="#070606" />
+                <circle cx="734" cy="280" r="2.8" fill="#070606" />
+                <!-- Center glowing indicator dial -->
+                <circle cx="705" cy="262" r="10.5" fill="#ff480a" stroke="#070606" stroke-width="3.2" />
+                <circle cx="702" cy="258" r="3.2" fill="#ffd2ad" />
+              </g>
+
+              <g class="arsenal__skill-wires" id="arsenal-skill-wires" filter="url(#comicInkEdge)"></g>
+            </svg>
+
+            <!-- Split Portrait Rig (Aligned 1:1 with Page 1 Portrait) -->
+            <div class="arsenal__head-rig" id="arsenal-head-rig">
+              <div class="arsenal__head-top">
+                <img
+                  src="assets/head-top.png"
+                  alt=""
+                  draggable="false"
+                />
+              </div>
+
+              <div class="arsenal__head-bottom">
+                <img
+                  class="arsenal__face arsenal__face--normal"
+                  src="assets/head-bottom-normal.png"
+                  alt="Pranav Singh portrait"
+                  draggable="false"
+                />
+                <img
+                  class="arsenal__face arsenal__face--thinking"
+                  src="assets/head-bottom-thinking.png"
+                  alt="Pranav Singh thinking expression"
+                  draggable="false"
+                />
+              </div>
+
+              <!-- Interactive Forehead Hotspot + Ready Beacon + Cut Scan Line -->
+              <button
+                type="button"
+                class="arsenal__forehead-hotspot"
+                id="arsenal-hotspot"
+                aria-label="Toggle Pranav's Creative Arsenal"
+                aria-expanded="false"
+              >
+                <span class="arsenal__forehead-beacon" aria-hidden="true"></span>
+                <span class="arsenal__scan-line" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- 6 Interactive Skill Nodes -->
+            <div class="arsenal__nodes" id="arsenal-nodes">
+              <!-- 1. Video Editing & Post-Production -->
+              <article class="skill-node skill-node--left" data-skill="1" data-work-category="Social Media Content" style="--nx: 21.5%; --ny: 41.0%; --float-delay: 0s;">
+                <button type="button" class="skill-node__trigger" aria-describedby="skill-desc-1" aria-label="Video Editing & Post-Production — view projects">
+                  <span class="skill-node__pod">
+                    <span class="skill-node__hud-ring" aria-hidden="true"></span>
+                    <svg class="skill-node__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <rect x="8" y="15" width="32" height="23" rx="3" stroke="#FEF9E3" stroke-width="2.2" />
+                      <path d="M8 21H40" stroke="#FEF9E3" stroke-width="2" />
+                      <path d="M10 15L15 9H39L34 15" stroke="#f63b05" stroke-width="2.2" stroke-linejoin="round" />
+                      <path d="M18 15L22 9M27 15L31 9" stroke="#f63b05" stroke-width="2" />
+                      <path d="M21 26L30 30.5L21 35V26Z" fill="#f63b05" />
+                    </svg>
+                  </span>
+                  <span class="skill-node__label">Video Editing &amp;<br />Post-Production</span>
+                </button>
+                <div class="skill-node__card" id="skill-desc-1" role="tooltip">
+                  <div class="skill-node__preview">
+                    <img class="skill-node__preview-img" src="assets/work/thumbs/mid-piece.webp" alt="Video editing work preview" loading="lazy" />
+                    <video class="skill-node__preview-video" data-preview-src="assets/work/media/mid-piece.mp4" poster="assets/work/thumbs/mid-piece.webp" muted loop playsinline preload="none"></video>
+                    <span class="skill-node__preview-tag">EDIT PREVIEW &middot; &#9654; LOOP</span>
+                  </div>
+                  <div class="skill-node__card-body">
+                    <span class="skill-node__card-num">01 / SKILL</span>
+                    <h3 class="skill-node__card-title">Video Editing &amp; Post-Production</h3>
+                    <p class="skill-node__card-text">
+                      Short-form content, storytelling, motion graphics, sound design and pacing.
+                    </p>
+                    <span class="skill-node__card-cta">Click to view edits <span>&rarr;</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 4. Motion Graphics & Animation -->
+              <article class="skill-node skill-node--left" data-skill="4" data-work-category="Motion Graphics & Animation" style="--nx: 9.0%; --ny: 61.5%; --float-delay: -1.1s;">
+                <button type="button" class="skill-node__trigger" aria-describedby="skill-desc-4" aria-label="Motion Graphics & Animation — view projects">
+                  <span class="skill-node__pod">
+                    <span class="skill-node__hud-ring" aria-hidden="true"></span>
+                    <svg class="skill-node__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <path d="M24 8L37 15.5V30.5L24 38L11 30.5V15.5L24 8Z" stroke="#FEF9E3" stroke-width="2.2" stroke-linejoin="round" />
+                      <path d="M24 23V38M24 23L37 15.5M24 23L11 15.5" stroke="#FEF9E3" stroke-width="1.8" opacity="0.8" />
+                      <path d="M24 14L30 17.5L24 21L18 17.5L24 14Z" fill="#f63b05" />
+                      <circle cx="9" cy="36" r="2.2" fill="#f63b05" />
+                      <circle cx="39" cy="12" r="2.2" fill="#f63b05" />
+                    </svg>
+                  </span>
+                  <span class="skill-node__label">Motion Graphics<br />&amp; Animation</span>
+                </button>
+                <div class="skill-node__card" id="skill-desc-4" role="tooltip">
+                  <div class="skill-node__preview">
+                    <img class="skill-node__preview-img" src="assets/work/thumbs/luffy-card-explained.webp" alt="Motion graphics animation preview" loading="lazy" />
+                    <video class="skill-node__preview-video" data-preview-src="assets/work/media/luffy-card-explained.mp4" poster="assets/work/thumbs/luffy-card-explained.webp" muted loop playsinline preload="none"></video>
+                    <span class="skill-node__preview-tag">ANIMATION SNIPPET &middot; &#9654; 3D</span>
+                  </div>
+                  <div class="skill-node__card-body">
+                    <span class="skill-node__card-num">04 / SKILL</span>
+                    <h3 class="skill-node__card-title">Motion Graphics &amp; Animation</h3>
+                    <p class="skill-node__card-text">
+                      2D/3D animation, visual effects, transitions and promotional videos.
+                    </p>
+                    <span class="skill-node__card-cta">Click to view animations <span>&rarr;</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 6. Creative Direction & Storytelling -->
+              <article class="skill-node skill-node--left skill-node--bottom" data-skill="6" data-work-category="YouTube & Long-form Content" style="--nx: 21.5%; --ny: 79.0%; --float-delay: -2.2s;">
+                <button type="button" class="skill-node__trigger" aria-describedby="skill-desc-6" aria-label="Creative Direction & Storytelling — view projects">
+                  <span class="skill-node__pod">
+                    <span class="skill-node__hud-ring" aria-hidden="true"></span>
+                    <svg class="skill-node__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <rect x="9" y="11" width="30" height="22" rx="3" stroke="#FEF9E3" stroke-width="2.2" />
+                      <path d="M15 37H33" stroke="#FEF9E3" stroke-width="2.2" stroke-linecap="round" />
+                      <path d="M24 16L26 21L31 23L26 25L24 30L22 25L17 23L22 21L24 16Z" fill="#f63b05" />
+                    </svg>
+                  </span>
+                  <span class="skill-node__label">Creative Direction<br />&amp; Storytelling</span>
+                </button>
+                <div class="skill-node__card" id="skill-desc-6" role="tooltip">
+                  <div class="skill-node__preview">
+                    <img class="skill-node__preview-img" src="assets/work/thumbs/going-mary.webp" alt="Creative direction and storytelling preview" loading="lazy" />
+                    <video class="skill-node__preview-video" data-preview-src="assets/work/media/going-mary.mp4" poster="assets/work/thumbs/going-mary.webp" muted loop playsinline preload="none"></video>
+                    <span class="skill-node__preview-tag">STORYTELLING &middot; &#9654; CUT</span>
+                  </div>
+                  <div class="skill-node__card-body">
+                    <span class="skill-node__card-num">06 / SKILL</span>
+                    <h3 class="skill-node__card-title">Creative Direction &amp; Storytelling</h3>
+                    <p class="skill-node__card-text">
+                      Developing concepts, writing hooks, scripting reels and creating engaging visual narratives.
+                    </p>
+                    <span class="skill-node__card-cta">Click to view films <span>&rarr;</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. Content Strategy -->
+              <article class="skill-node skill-node--right skill-node--top" data-skill="2" data-work-category="Brand & Product Promotion" style="--nx: 81.5%; --ny: 24.0%; --float-delay: -0.6s;">
+                <button type="button" class="skill-node__trigger" aria-describedby="skill-desc-2" aria-label="Content Strategy — view projects">
+                  <span class="skill-node__pod">
+                    <span class="skill-node__hud-ring" aria-hidden="true"></span>
+                    <svg class="skill-node__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <circle cx="24" cy="24" r="14" stroke="#FEF9E3" stroke-width="2.2" />
+                      <circle cx="24" cy="24" r="8" stroke="#FEF9E3" stroke-width="1.8" opacity="0.85" />
+                      <circle cx="24" cy="24" r="3" fill="#f63b05" />
+                      <path d="M26 22L36 12M31 12H36V17" stroke="#f63b05" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="skill-node__label">Content Strategy</span>
+                </button>
+                <div class="skill-node__card" id="skill-desc-2" role="tooltip">
+                  <div class="skill-node__preview">
+                    <img class="skill-node__preview-img" src="assets/work/thumbs/onedex-ad.webp" alt="Content strategy campaign ad preview" loading="lazy" />
+                    <video class="skill-node__preview-video" data-preview-src="assets/work/media/onedex-ad.mp4" poster="assets/work/thumbs/onedex-ad.webp" muted loop playsinline preload="none"></video>
+                    <span class="skill-node__preview-tag">CAMPAIGN AD &middot; &#9654; HOOK</span>
+                  </div>
+                  <div class="skill-node__card-body">
+                    <span class="skill-node__card-num">02 / SKILL</span>
+                    <h3 class="skill-node__card-title">Content Strategy</h3>
+                    <p class="skill-node__card-text">
+                      Content planning, trend research, competitor analysis and audience-focused strategies.
+                    </p>
+                    <span class="skill-node__card-cta">Click to view campaigns <span>&rarr;</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3. Social Media Management -->
+              <article class="skill-node skill-node--right" data-skill="3" data-work-category="Social Media Content" style="--nx: 88.0%; --ny: 51.5%; --float-delay: -1.7s;">
+                <button type="button" class="skill-node__trigger" aria-describedby="skill-desc-3" aria-label="Social Media Management — view projects">
+                  <span class="skill-node__pod">
+                    <span class="skill-node__hud-ring" aria-hidden="true"></span>
+                    <svg class="skill-node__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <circle cx="24" cy="24" r="5" fill="#f63b05" />
+                      <circle cx="12" cy="15" r="3.5" stroke="#FEF9E3" stroke-width="2.1" />
+                      <circle cx="36" cy="15" r="3.5" stroke="#FEF9E3" stroke-width="2.1" />
+                      <circle cx="12" cy="34" r="3.5" stroke="#FEF9E3" stroke-width="2.1" />
+                      <circle cx="36" cy="34" r="3.5" stroke="#FEF9E3" stroke-width="2.1" />
+                      <path d="M15 17.5L20 21M33 17.5L28 21M15 31.5L20 27M33 31.5L28 27" stroke="#FEF9E3" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="skill-node__label">Social Media<br />Management</span>
+                </button>
+                <div class="skill-node__card" id="skill-desc-3" role="tooltip">
+                  <div class="skill-node__preview">
+                    <img class="skill-node__preview-img" src="assets/work/thumbs/luffy-typography-edit.webp" alt="Social media viral reel preview" loading="lazy" />
+                    <video class="skill-node__preview-video" data-preview-src="assets/work/media/luffy-typography-edit.mp4" poster="assets/work/thumbs/luffy-typography-edit.webp" muted loop playsinline preload="none"></video>
+                    <span class="skill-node__preview-tag">GROWTH REEL &middot; &#9654; LOOP</span>
+                  </div>
+                  <div class="skill-node__card-body">
+                    <span class="skill-node__card-num">03 / SKILL</span>
+                    <h3 class="skill-node__card-title">Social Media Management</h3>
+                    <p class="skill-node__card-text">
+                      Instagram, YouTube, content calendars, audience engagement and growth.
+                    </p>
+                    <span class="skill-node__card-cta">Click to view reels <span>&rarr;</span></span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 5. Graphic Design & Thumbnail Design -->
+              <article class="skill-node skill-node--right skill-node--bottom" data-skill="5" data-work-category="Thumbnail Design" style="--nx: 77.5%; --ny: 77.5%; --float-delay: -2.8s;">
+                <button type="button" class="skill-node__trigger" aria-describedby="skill-desc-5" aria-label="Graphic Design & Thumbnail Design — view projects">
+                  <span class="skill-node__pod">
+                    <span class="skill-node__hud-ring" aria-hidden="true"></span>
+                    <svg class="skill-node__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <path d="M24 9L34 25L29 36H19L14 25L24 9Z" stroke="#FEF9E3" stroke-width="2.2" stroke-linejoin="round" />
+                      <path d="M24 9V22" stroke="#f63b05" stroke-width="2.2" stroke-linecap="round" />
+                      <circle cx="24" cy="24" r="2.6" fill="#f63b05" />
+                      <path d="M17 39H31" stroke="#FEF9E3" stroke-width="2.2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="skill-node__label">Graphic Design &amp;<br />Thumbnail Design</span>
+                </button>
+                <div class="skill-node__card" id="skill-desc-5" role="tooltip">
+                  <div class="skill-node__preview">
+                    <img class="skill-node__preview-img" src="assets/work/thumbs/chapter-thumbnail.webp" alt="High-CTR YouTube thumbnail preview" loading="lazy" />
+                    <span class="skill-node__preview-tag">THUMBNAIL &middot; HIGH-CTR</span>
+                  </div>
+                  <div class="skill-node__card-body">
+                    <span class="skill-node__card-num">05 / SKILL</span>
+                    <h3 class="skill-node__card-title">Graphic Design &amp; Thumbnail Design</h3>
+                    <p class="skill-node__card-text">
+                      YouTube thumbnails, social media creatives, branding and visual communication.
+                    </p>
+                    <span class="skill-node__card-cta">Click to view thumbnails <span>&rarr;</span></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Bottom-right 3-line tagline appearing when all icons reveal -->
+            <p class="arsenal__tagline" id="arsenal-tagline">
+              <span class="kline" style="--k-i: 2;"><span class="kline__inner">Different skills.</span></span>
+              <span class="kline" style="--k-i: 4;"><span class="kline__inner">One creative mind.</span></span>
+              <span class="kline" style="--k-i: 6;"><span class="kline__inner arsenal__tagline-accent">Endless possibilities.</span></span>
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- PAGE 3: SELECTED WORKS SHOWCASE (SCROLL RIBBON SWEEP -> 3D STACK + CATEGORY PULL-OUT) -->
+    <div class="work-scroll-stage" id="work-scroll-stage">
+      <section class="work" id="work" aria-label="Selected Works">
+        <div class="work__backdrop" aria-hidden="true"></div>
+        <div class="work__grid-bg" aria-hidden="true"></div>
+        <div class="work__grunge" aria-hidden="true"></div>
+
+        <!-- Reference-Video Centered Kinetic Intro (sweeps away with motion blur as ribbon lands) -->
+        <div class="work__intro" id="work-intro" aria-hidden="true">
+          <span class="work__intro-kicker">SELECTED WORKS &middot; 2024&ndash;PRESENT</span>
+          <h2 class="work__intro-title">
+            <span class="kline"><span class="kline__inner">I CUT STORIES</span></span>
+            <span class="kline"><span class="kline__inner">PEOPLE <span class="work__intro-accent">REMEMBER.</span></span></span>
+          </h2>
+          <p class="work__intro-sub">
+            Video Editing &middot; Motion Graphics &middot; Visual Storytelling
+          </p>
+        </div>
+
+        <div class="work__container">
+          <div class="work__left">
+            <div class="work__meta">
+              <span class="work__meta-label">Best Works · Curated Cut</span>
+              <span class="work__meta-count" id="work-shipped-count">034</span>
+            </div>
+
+            <div class="work__statement-wrap">
+              <h2 class="work__statement">
+                <span class="kline" style="--k-i: 0;"><span class="kline__inner">EVERY FRAME</span></span>
+                <span class="kline" style="--k-i: 1;"><span class="kline__inner">STARTS AS RAW</span></span>
+                <span class="kline" style="--k-i: 2;"><span class="kline__inner">FOOTAGE. I CUT</span></span>
+                <span class="kline" style="--k-i: 3;"><span class="kline__inner">THE ONE THAT</span></span>
+                <span class="kline" style="--k-i: 4;"><span class="kline__inner"><span class="work__statement-accent">STOPS THE SCROLL.</span></span></span>
+              </h2>
+              <p class="work__hint">
+                <span class="kline" style="--k-i: 5;"><span class="kline__inner">Hover a category to pull works out of the stack. Click any card to watch or preview right on site.</span></span>
+              </p>
+            </div>
+          </div>
+
+          <div class="work__stage" id="work-stage">
+            <div class="work__stack" id="work-stack" aria-label="Featured works card stack"></div>
+            <div class="work__showcase" id="work-showcase" aria-live="polite">
+              <div class="work__grid" id="work-grid"></div>
+            </div>
+          </div>
+
+          <nav class="work__categories" aria-label="Portfolio categories">
+            <ul class="work__cat-list" id="work-cat-list"></ul>
+          </nav>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 4: CLIENTS & REVIEWS SHOWCASE -->
+    <section class="experience" id="experience" aria-label="Clients and Reviews">
+      <div class="experience__backdrop" aria-hidden="true"></div>
+      <div class="experience__grid-bg" aria-hidden="true"></div>
+      <div class="experience__grunge" aria-hidden="true"></div>
+
+      <!-- Subtle Depth-Blurred Ambient Floating Shapes matching reference vibe -->
+      <div class="exp-ambient" aria-hidden="true">
+        <span class="exp-ambient__blob exp-ambient__blob--top"></span>
+        <span class="exp-ambient__blob exp-ambient__blob--right">&#128077;</span>
+        <span class="exp-ambient__blob exp-ambient__blob--bottom">&#9829;</span>
+      </div>
+
+      <div class="experience__container">
+        <!-- Left Column: Editorial "What Clients Say" Title, Real Impact Metrics & Client Switcher -->
+        <div class="experience__left">
+          <div class="experience__title-col">
+            <div class="experience__meta">
+              <span class="experience__meta-count" id="exp-client-count">00</span>
+              <span class="experience__meta-label">/ 06 CLIENT STORIES</span>
+            </div>
+            <h2 class="experience__title">
+              <span class="kline" style="--k-i: 0;"><span class="kline__inner"><span class="experience__title-script">what my</span> <span class="experience__title-bold">CLIENTS</span></span></span>
+              <span class="kline" style="--k-i: 1;"><span class="kline__inner"><span class="experience__accent">&amp; REVIEWS</span> SAY.</span></span>
+            </h2>
+          </div>
+
+          <div class="experience__kpis" aria-label="Creator impact metrics">
+            <div class="exp-kpi" style="--k-i: 1;">
+              <span class="exp-kpi__num" data-target="10" data-suffix="M+">0M+</span>
+              <span class="exp-kpi__label">Total Views Generated</span>
+            </div>
+            <div class="exp-kpi" style="--k-i: 2;">
+              <span class="exp-kpi__num" data-target="200" data-suffix="+">0+</span>
+              <span class="exp-kpi__label">Projects Completed</span>
+            </div>
+            <div class="exp-kpi" style="--k-i: 3;">
+              <span class="exp-kpi__num" data-target="18" data-suffix="&times;">0&times;</span>
+              <span class="exp-kpi__label">Max Channel Growth</span>
+            </div>
+            <div class="exp-kpi" style="--k-i: 4;">
+              <span class="exp-kpi__num" data-target="5.0" data-decimals="1" data-suffix=" ★">0.0 ★</span>
+              <span class="exp-kpi__label">Client Rating</span>
+            </div>
+          </div>
+
+          <!-- Clean Client Selector Pills (Real Brand Logos + Exact Role) -->
+          <nav class="exp-roster" id="exp-roster" aria-label="Select a client review"></nav>
+        </div>
+
+        <!-- Right Column: Signature Notched Frosted Glass Review Showcase Card -->
+        <div class="experience__right">
+          <div class="exp-glass-wrap" id="exp-glass-wrap">
+            <!-- Top-right notch floating heart pill -->
+            <button type="button" class="exp-notch-heart" id="exp-notch-heart" aria-label="Appreciate review" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </button>
+
+            <div class="exp-glass-card" id="exp-glass-card" aria-live="polite">
+              <div class="exp-glass-card__content" id="exp-glass-content"></div>
+
+              <!-- 3D Cyber-Orange Emblem accent nested in bottom-right notch matching reference -->
+              <svg class="exp-glass-card__orb" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="expOrbGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffb17a" />
+                    <stop offset="42%" stop-color="#f63b05" />
+                    <stop offset="100%" stop-color="#4d0d00" />
+                  </linearGradient>
+                </defs>
+                <circle cx="66" cy="70" r="34" stroke="url(#expOrbGrad)" stroke-width="16" />
+                <circle cx="42" cy="36" r="14" fill="url(#expOrbGrad)" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONTACT & HIRE ME -->
+    <section class="contact" id="contact" aria-label="Contact and Hire Pranav Singh">
+      <div class="contact__backdrop" aria-hidden="true"></div>
+      <div class="contact__grid-bg" aria-hidden="true"></div>
+      <div class="contact__grunge" aria-hidden="true"></div>
+
+      <div class="contact__container">
+        <!-- Left Column: Availability, Bold Headline & Direct Channels -->
+        <div class="contact__left">
+          <div class="contact__status">
+            <span class="contact__status-dot" aria-hidden="true"></span>
+            <span>OPEN TO FULL-TIME, PART-TIME &amp; FREELANCE</span>
+          </div>
+
+          <h2 class="contact__title">
+            <span class="kline" style="--k-i: 0;"><span class="kline__inner"><span class="contact__script">let&rsquo;s create</span> SOMETHING</span></span>
+            <span class="kline" style="--k-i: 1;"><span class="kline__inner"><span class="contact__accent">UNFORGETTABLE.</span></span></span>
+          </h2>
+
+          <p class="contact__lead">
+            Hiring for a full-time or part-time creative role, scaling a channel, or booking a freelance project? Share the details below and I&rsquo;ll reach out within 24 hours.
+          </p>
+
+          <div class="contact__channels" aria-label="Direct contact channels">
+            <div class="contact__channel-card">
+              <div class="contact__channel-info">
+                <span class="contact__channel-label">Direct Email</span>
+                <a class="contact__channel-value" href="mailto:spiderhead798@gmail.com">spiderhead798@gmail.com</a>
+              </div>
+              <button type="button" class="contact__copy-btn" id="contact-copy-email" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+
+            <a class="contact__channel-card contact__channel-card--link" href="https://wa.me/919928180571?text=Hi%20Pranav%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20work%20together!" target="_blank" rel="noopener noreferrer">
+              <div class="contact__channel-info">
+                <span class="contact__channel-label">WhatsApp / Direct Chat</span>
+                <span class="contact__channel-value">+91 99281 80571</span>
+              </div>
+              <span class="contact__channel-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+
+            <div class="contact__social-row">
+              <a class="contact__social-pill contact__social-pill--accent" href="https://www.fiverr.com/s/ZmX8dgY" target="_blank" rel="noopener noreferrer">Fiverr Profile &nearr;</a>
+              <a class="contact__social-pill" href="https://www.linkedin.com/in/spiderhead" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Project Brief Glass Card -->
+        <div class="contact__right">
+          <div class="contact-card" id="contact-card">
+            <form class="contact-form" id="contact-form" novalidate>
+              <!-- Multi-select Service Chips -->
+              <div class="contact-field">
+                <span class="contact-field__label">What are you hiring for?</span>
+                <div class="contact-chips" id="contact-service-chips" role="group" aria-label="Select services or role">
+                  <button type="button" class="contact-chip is-selected" data-service="Video Editing" aria-pressed="true">Video Editing</button>
+                  <button type="button" class="contact-chip" data-service="Motion Graphics" aria-pressed="false">Motion Graphics</button>
+                  <button type="button" class="contact-chip" data-service="Thumbnails &amp; Design" aria-pressed="false">Thumbnails &amp; Design</button>
+                  <button type="button" class="contact-chip" data-service="Social Media Management" aria-pressed="false">Social Media Mgmt</button>
+                  <button type="button" class="contact-chip" data-service="Content Strategy" aria-pressed="false">Content Strategy</button>
+                  <button type="button" class="contact-chip" data-service="Full-Time / Part-Time Role" aria-pressed="false">Full-Time / Part-Time</button>
+                </div>
+              </div>
+
+              <!-- Quick Budget / Compensation Selector -->
+              <div class="contact-field">
+                <span class="contact-field__label">Engagement &amp; budget <span class="contact-field__opt">(optional)</span></span>
+                <div class="contact-chips contact-chips--budget" id="contact-budget-chips" role="radiogroup" aria-label="Engagement and budget">
+                  <button type="button" class="contact-chip" data-budget="Full-Time / Part-Time Salary" aria-checked="false">Full-Time / Part-Time</button>
+                  <button type="button" class="contact-chip" data-budget="Under $250" aria-checked="false">Under $250</button>
+                  <button type="button" class="contact-chip is-selected" data-budget="$250 – $500" aria-checked="true">$250 &ndash; $500</button>
+                  <button type="button" class="contact-chip" data-budget="$500 – $1,000+" aria-checked="false">$500 &ndash; $1,000+</button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <label class="contact-field">
+                  <span class="contact-field__label">Your Name *</span>
+                  <input class="contact-input" type="text" id="contact-name" name="name" placeholder="Alex / Company or Brand" required />
+                </label>
+
+                <label class="contact-field">
+                  <span class="contact-field__label">Email or Discord / IG Handle *</span>
+                  <input class="contact-input" type="text" id="contact-reply" name="contact" placeholder="you@gmail.com or @handle" required />
+                </label>
+              </div>
+
+              <label class="contact-field">
+                <span class="contact-field__label">Role Details / Project Brief *</span>
+                <textarea class="contact-input contact-textarea" id="contact-message" name="message" rows="3" placeholder="Tell me about the role, channel, deliverables, or paste a reference link..." required></textarea>
+              </label>
+
+              <p class="contact-form__error" id="contact-error" role="alert" aria-live="polite"></p>
+
+              <div class="contact-form__actions">
+                <button type="submit" class="contact-submit" id="contact-submit">
+                  <span class="contact-submit__label">Send Project Brief</span>
+                  <span class="contact-submit__arrow" aria-hidden="true">&rarr;</span>
+                </button>
+                <a class="contact-mailto" id="contact-mailto-fallback" href="mailto:spiderhead798@gmail.com?subject=Project%20Inquiry%20for%20Pranav%20Singh">Prefer email app? &nearr;</a>
+              </div>
+            </form>
+
+            <!-- Clean Confirmation View after Submit -->
+            <div class="contact-success" id="contact-success" hidden>
+              <span class="contact-success__badge">BRIEF SENT &check;</span>
+              <h3 class="contact-success__title">Got it &mdash; I&rsquo;ll be in touch soon.</h3>
+              <p class="contact-success__text" id="contact-success-text">
+                Your project details have been sent to <strong>spiderhead798@gmail.com</strong>. Expect a reply within 24 hours.
+              </p>
+              <div class="contact-success__actions">
+                <button type="button" class="contact-submit" id="contact-send-another">Send Another Brief</button>
+                <a class="contact-mailto" id="contact-success-whatsapp" href="https://wa.me/919928180571" target="_blank" rel="noopener noreferrer">Ping on WhatsApp &nearr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN-PAGE LIGHTBOX PREVIEW FOR LOCAL CLIPS & DESIGNS -->
+    <div class="work-modal" id="work-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
+      <div class="work-modal__backdrop" id="work-modal-backdrop"></div>
+      <div class="work-modal__dialog">
+        <header class="work-modal__header">
+          <div class="work-modal__meta">
+            <span class="work-modal__cat" id="work-modal-cat"></span>
+            <h3 class="work-modal__title" id="work-modal-title"></h3>
+          </div>
+          <button type="button" class="work-modal__close" id="work-modal-close" aria-label="Close preview">&times;</button>
+        </header>
+        <div class="work-modal__stage" id="work-modal-stage"></div>
+        <footer class="work-modal__footer">
+          <span class="work-modal__note" id="work-modal-note"></span>
+          <div class="work-modal__nav">
+            <button type="button" class="work-modal__nav-btn" id="work-modal-prev">&larr; Prev</button>
+            <button type="button" class="work-modal__nav-btn" id="work-modal-next">Next &rarr;</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=20"></script>
+  <script src="js/work.js?v=17"></script>
+  <script src="js/experience.js?v=5"></script>
+  <script src="js/contact.js?v=3"></script>
+  <script src="js/nav.js?v=5"></script>
+</body>
+</html>

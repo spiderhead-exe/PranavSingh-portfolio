@@ -1,0 +1,142 @@
+:root {
+  color-scheme: dark;
+  --color-hero-bg: #0b0908;
+  --color-cream: #fef9e3;
+  --color-cream-soft: rgba(254, 249, 227, 0.94);
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-hero-bg);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+}
+
+/* Fixed Frosted-Glass Top Navigation Bar (hidden on landing, reveals as soon as you start scrolling to Page 2) */
+.glass-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translate3d(-50%, -18px, 0);
+  z-index: 120;
+  max-width: calc(100vw - 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-nav.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: auto;
+}
+
+.glass-nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(20, 15, 14, 0.68);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(254, 249, 227, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 14px 36px rgba(0, 0, 0, 0.72);
+}
+
+.glass-nav__link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(254, 249, 227, 0.72);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  padding: 8px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.22s ease, background-color 0.22s ease, transform 0.2s ease;
+}
+
+.glass-nav__link:hover {
+  color: var(--color-cream);
+  background: rgba(254, 249, 227, 0.08);
+}
+
+.glass-nav__link.is-active {
+  color: var(--color-cream);
+  background: rgba(246, 59, 5, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(246, 59, 5, 0.62);
+}
+
+.glass-nav__link--cta {
+  margin-left: 2px;
+  background: #f63b05;
+  color: #0b0908;
+  font-weight: 700;
+}
+
+.glass-nav__link--cta:hover,
+.glass-nav__link--cta.is-active {
+  background: #ff5924;
+  color: #0b0908;
+  box-shadow: 0 4px 16px rgba(246, 59, 5, 0.45);
+}
+
+@media (max-width: 640px) {
+  .glass-nav {
+    top: 10px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .glass-nav__inner {
+    padding: 4px;
+    gap: 2px;
+  }
+
+  .glass-nav__link {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .glass-nav__link {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+}
+
+/* Pause background GPU animations while playing videos or viewing proofs in modal */
+body.is-modal-open .hero__grunge,
+body.is-modal-open .hero__glow,
+body.is-modal-open .arsenal__grunge,
+body.is-modal-open .work__grunge,
+body.is-modal-open .experience__grunge,
+body.is-modal-open .contact__grunge,
+body.is-modal-open .contact__status-dot {
+  animation-play-state: paused !important;
+}
