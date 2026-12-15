@@ -1,6 +1,6 @@
 (() => {
   // Recommended: Paste your deployed Google Apps Script Web App URL here to log leads in Google Sheets + get instant Gmail notifications
-  const GOOGLE_SCRIPT_URL = "";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4_iEmlSqJKZzxD7R3fg1PyWrEOuZH8rV4cem9YmoTiTmPMX-ZkQirWHpg7U907ZQ/exec";
   // Optional backup: Paste a Web3Forms access key (https://web3forms.com)
   const WEB3FORMS_ACCESS_KEY = "";
   const TARGET_EMAIL = "spiderhead798@gmail.com";
