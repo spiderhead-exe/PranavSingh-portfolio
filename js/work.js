@@ -550,7 +550,7 @@
     const fb = item.type === "youtube" ? item.thumb.replace("maxresdefault.jpg", "hqdefault.jpg") : "";
     card.innerHTML = `
       <span class="stack-card__inner">
-        <img class="stack-card__img" src="${item.thumb}" ${fb ? `data-fallback="${fb}" onerror="this.onerror=null;this.src=this.dataset.fallback;"` : ""} alt="${item.title}" loading="eager" decoding="async" />
+        <img class="stack-card__img" src="${item.thumb}" ${fb ? `data-fallback="${fb}" onerror="this.onerror=null;this.src=this.dataset.fallback;"` : ""} alt="${item.title}" loading="${idx < 5 ? "eager" : "lazy"}" decoding="async" />
         <span class="stack-card__overlay">
           <span class="stack-card__cat">${item.category}</span>
           <span class="stack-card__title">${item.title}</span>
@@ -598,7 +598,7 @@
       card.innerHTML = `
         <span class="showcase-card__inner">
           <span class="showcase-card__media">
-            <img class="showcase-card__img" src="${item.thumb}" ${fb ? `data-fallback="${fb}" onerror="this.onerror=null;this.src=this.dataset.fallback;"` : ""} alt="${item.title}" loading="eager" decoding="async" />
+            <img class="showcase-card__img" src="${item.thumb}" ${fb ? `data-fallback="${fb}" onerror="this.onerror=null;this.src=this.dataset.fallback;"` : ""} alt="${item.title}" loading="lazy" decoding="async" />
             <span class="${badgeClass}">${badgeText}</span>
           </span>
           <span class="showcase-card__body">
@@ -832,23 +832,42 @@
   };
 
   if (!prefersReducedMotion) {
-    window.addEventListener("scroll", computeWorkScroll, { passive: true });
-    window.addEventListener("resize", () => {
-      computeWorkScroll();
-      applyRibbonAndStack(smoothWP, true);
-    }, { passive: true });
-
-    const tickWork = () => {
-      if (!document.body.classList.contains("is-modal-open")) {
-        if (window.innerWidth <= 1024) {
-          smoothWP = 1;
-        } else {
+    let workTickRaf = null;
+    const scheduleWorkTick = () => {
+      if (workTickRaf !== null) return;
+      const stepWork = () => {
+        workTickRaf = null;
+        if (!document.body.classList.contains("is-modal-open")) {
+          if (window.innerWidth <= 1024) {
+            smoothWP = 1;
+            applyRibbonAndStack(smoothWP);
+            return;
+          }
           smoothWP += (targetWP - smoothWP) * 0.09;
+          applyRibbonAndStack(smoothWP);
+          if (Math.abs(targetWP - smoothWP) > 0.0008) {
+            workTickRaf = requestAnimationFrame(stepWork);
+          }
         }
-        applyRibbonAndStack(smoothWP);
-      }
-      requestAnimationFrame(tickWork);
+      };
+      workTickRaf = requestAnimationFrame(stepWork);
     };
-    requestAnimationFrame(tickWork);
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        computeWorkScroll();
+        if (window.innerWidth > 1024) scheduleWorkTick();
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "resize",
+      () => {
+        computeWorkScroll();
+        applyRibbonAndStack(window.innerWidth <= 1024 ? 1 : smoothWP, true);
+      },
+      { passive: true }
+    );
   }
 })();

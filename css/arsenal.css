@@ -556,6 +556,22 @@
   opacity: 1;
 }
 
+.arsenal__mobile-wires {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease 0.1s;
+}
+
+.arsenal.is-open .arsenal__mobile-wires {
+  opacity: 1;
+}
+
 .arsenal__cavity {
   opacity: 0;
   transition: opacity 0.38s ease 0.06s;
@@ -991,8 +1007,20 @@
   font-weight: 600;
 }
 
+@media (max-width: 1024px) {
+  .arsenal__cavity {
+    filter: none !important;
+  }
+}
+
 /* Mobile Portrait Layout (<= 760px) */
 @media (max-width: 760px) {
+  .arsenal__grunge {
+    animation: none;
+    mix-blend-mode: normal;
+    opacity: calc(0.12 * var(--arsenal-opacity, 0));
+  }
+
   .arsenal__stage {
     width: 100%;
     height: 100svh;
@@ -1023,7 +1051,7 @@
   .arsenal__tap-prompt {
     left: 50%;
     top: auto;
-    bottom: 13svh;
+    bottom: 14svh;
     gap: 10px;
     padding: 0;
     transform: translate3d(-50%, 10px, 0);
@@ -1051,27 +1079,36 @@
   }
 
   .arsenal__head-rig {
-    height: 40svh;
+    height: 36svh;
     bottom: auto;
-    top: 136px;
+    top: 142px;
     transform-origin: center bottom;
   }
 
+  .arsenal__head-bottom {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+  }
+
   .arsenal.is-open .arsenal__head-rig {
-    transform: translate3d(-50%, 0, 0) scale(0.84);
+    transform: translate3d(-50%, 0, 0) scale(0.86);
   }
 
   .arsenal__wires {
-    top: calc(136px - 2.9svh);
+    top: calc(142px - 3.5svh);
     left: 50%;
     bottom: auto;
-    width: calc(42.9svh * 1.7778);
-    height: 42.9svh;
+    width: calc(39.5svh * 1.7778);
+    height: 39.5svh;
     transform: translateX(-50%);
   }
 
   .arsenal__skill-wires {
     display: none;
+  }
+
+  .arsenal__mobile-wires {
+    display: block;
   }
 
   .arsenal__nodes {
@@ -1097,7 +1134,7 @@
     width: 100%;
     padding: 8px 6px;
     border-radius: 12px;
-    background: rgba(20, 15, 14, 0.9);
+    background: rgba(20, 15, 14, 0.94);
     border: 1.5px solid rgba(246, 59, 5, 0.72);
     gap: 5px;
   }
@@ -1136,6 +1173,9 @@
     max-height: 76svh;
     overflow-y: auto;
     z-index: 160;
+    background: rgba(20, 14, 13, 0.97);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     transform: translate3d(0, 14px, 0) scale(0.98);
   }
 

@@ -868,6 +868,12 @@
     padding: 74px 16px 56px;
   }
 
+  .work__grunge {
+    animation: none;
+    mix-blend-mode: normal;
+    opacity: 0.12;
+  }
+
   .work__stage {
     height: clamp(270px, 42svh, 360px);
   }

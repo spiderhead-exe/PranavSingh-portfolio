@@ -18,6 +18,7 @@
   const arsenalSkillCount = document.getElementById("arsenal-skill-count");
   const headCablesGroup = document.getElementById("arsenal-head-cables");
   const skillWiresGroup = document.getElementById("arsenal-skill-wires");
+  const mobileWiresSvg = document.getElementById("arsenal-mobile-wires");
   const skillNodes = document.querySelectorAll(".skill-node");
 
   if (!hero) return;
@@ -129,18 +130,18 @@
     copper: { body: "#d96e30", shade: "#78310b", hi: "#f7bc94" },
   };
 
-  // Head suspension harness: smooth cel-shaded comic pipes inside open skull cavity
+  // Head suspension harness: smooth cel-shaded comic pipes tucked inside open skull cavity
   const HEAD_CABLE_SPECS = [
-    { x0: 572, y0: 322, cx1: 544, cy1: 282, cx2: 556, cy2: 238, x1: 580, y1: 202, w: 14, pal: PAL.steel, sleeveT: 0.45, phase: 0.2 },
-    { x0: 604, y0: 325, cx1: 626, cy1: 286, cx2: 586, cy2: 236, x1: 612, y1: 199, w: 13, pal: PAL.orange, sleeveT: 0.25, phase: 1.0 },
-    { x0: 642, y0: 326, cx1: 614, cy1: 288, cx2: 662, cy2: 240, x1: 648, y1: 197, w: 11, pal: PAL.amber, sleeveT: 0.72, phase: 1.9 },
-    { x0: 676, y0: 235, cx1: 668, cy1: 215, cx2: 690, cy2: 210, x1: 682, y1: 196, w: 7, pal: PAL.teal, sleeveT: null, phase: 2.6 },
+    { x0: 592, y0: 322, cx1: 566, cy1: 282, cx2: 578, cy2: 238, x1: 598, y1: 202, w: 13, pal: PAL.steel, sleeveT: 0.45, phase: 0.2 },
+    { x0: 618, y0: 325, cx1: 636, cy1: 286, cx2: 604, cy2: 236, x1: 624, y1: 199, w: 12, pal: PAL.orange, sleeveT: 0.25, phase: 1.0 },
+    { x0: 648, y0: 326, cx1: 626, cy1: 288, cx2: 664, cy2: 240, x1: 652, y1: 197, w: 10.5, pal: PAL.amber, sleeveT: 0.72, phase: 1.9 },
+    { x0: 678, y0: 235, cx1: 670, cy1: 215, cx2: 690, cy2: 210, x1: 684, y1: 196, w: 7, pal: PAL.teal, sleeveT: null, phase: 2.6 },
     { x0: 748, y0: 235, cx1: 758, cy1: 214, cx2: 734, cy2: 208, x1: 744, y1: 196, w: 7, pal: PAL.steel, sleeveT: null, phase: 3.1 },
-    { x0: 782, y0: 326, cx1: 810, cy1: 286, cx2: 764, cy2: 238, x1: 778, y1: 197, w: 12, pal: PAL.orange, sleeveT: 0.65, phase: 3.8 },
-    { x0: 818, y0: 325, cx1: 794, cy1: 282, cx2: 836, cy2: 234, x1: 812, y1: 199, w: 14, pal: PAL.steel, sleeveT: 0.35, phase: 4.6 },
-    { x0: 854, y0: 322, cx1: 882, cy1: 280, cx2: 870, cy2: 236, x1: 848, y1: 202, w: 11, pal: PAL.amber, sleeveT: 0.55, phase: 5.2 },
+    { x0: 778, y0: 326, cx1: 804, cy1: 286, cx2: 764, cy2: 238, x1: 776, y1: 197, w: 11.5, pal: PAL.orange, sleeveT: 0.65, phase: 3.8 },
+    { x0: 810, y0: 325, cx1: 790, cy1: 282, cx2: 826, cy2: 234, x1: 806, y1: 199, w: 13, pal: PAL.steel, sleeveT: 0.35, phase: 4.6 },
+    { x0: 834, y0: 322, cx1: 858, cy1: 280, cx2: 848, cy2: 236, x1: 828, y1: 202, w: 10.5, pal: PAL.amber, sleeveT: 0.55, phase: 5.2 },
     // Thin loose wire looping across bottom cavity
-    { x0: 590, y0: 318, cx1: 632, cy1: 344, cx2: 798, cy2: 344, x1: 840, y1: 318, w: 5.5, pal: PAL.cobalt, sleeveT: null, phase: 1.4, staticEnd: true },
+    { x0: 606, y0: 318, cx1: 644, cy1: 342, cx2: 786, cy2: 342, x1: 824, y1: 318, w: 5.5, pal: PAL.cobalt, sleeveT: null, phase: 1.4, staticEnd: true },
   ];
 
   // 6 skill cable bundles: smooth cel-shaded comic tubes + intertwined secondary pipes + loose wire + couplers
@@ -201,7 +202,11 @@
 
   const headCableRuntime = [];
   const skillWireRuntime = [];
+  const mobileWireRuntime = [];
   let wireGroups = [];
+  let mobileWireGeom = [];
+
+  const arsenalWiresSvg = document.getElementById("arsenal-wires");
 
   if (headCablesGroup) {
     HEAD_CABLE_SPECS.forEach((s) => {
@@ -246,8 +251,59 @@
         springV: 0,
       });
     });
-    wireGroups = Array.from(skillWiresGroup.querySelectorAll(".arsenal__wire-group"));
   }
+
+  if (mobileWiresSvg) {
+    // 6 crisp cartoon mobile wires radiating from the head junction box to the 2x3 skill grid below
+    const MOBILE_WIRE_ORDER = ["1", "4", "6", "2", "3", "5"];
+    MOBILE_WIRE_ORDER.forEach((id, i) => {
+      const spec = SKILL_WIRE_SPECS.find((w) => w.id === id) || SKILL_WIRE_SPECS[i];
+      const g = el("g", { class: "arsenal__wire-group", "data-wire": id });
+      const ink = el("path", { class: "cable-ink", "stroke-width": 11 });
+      const body = el("path", { class: "cable-body", stroke: spec.main.pal.body, "stroke-width": 6.5 });
+      const shade = el("path", { class: "cable-shade", stroke: spec.main.pal.shade, "stroke-width": 2.6, transform: "translate(0, 1.8)" });
+      const hi = el("path", { class: "cable-highlight", stroke: spec.main.pal.hi, "stroke-width": 1.4, transform: "translate(0, -1.8)" });
+      const sec = el("path", { class: "cable-body", stroke: spec.sec.pal.body, "stroke-width": 2.8, opacity: 0.9 });
+      g.append(ink, body, shade, hi, sec);
+      mobileWiresSvg.appendChild(g);
+      mobileWireRuntime.push({ id, spec, group: g, paths: [ink, body, shade, hi], sec, springY: 0, springV: 0 });
+    });
+  }
+
+  wireGroups = Array.from(document.querySelectorAll(".arsenal__wire-group"));
+
+  const measureMobileWires = () => {
+    if (!mobileWiresSvg || !arsenalStage || !arsenalWiresSvg || window.innerWidth > 760) return;
+    const sRect = arsenalStage.getBoundingClientRect();
+    if (!sRect.width || !sRect.height) return;
+    mobileWiresSvg.setAttribute("viewBox", `0 0 ${Math.round(sRect.width)} ${Math.round(sRect.height)}`);
+
+    const wRect = arsenalWiresSvg.getBoundingClientRect();
+    const jx = wRect.width ? wRect.left - sRect.left + wRect.width * (715 / 1440) : sRect.width * 0.5;
+    const jy = wRect.height ? wRect.top - sRect.top + wRect.height * (262 / 810) : 230;
+
+    mobileWireGeom = mobileWireRuntime.map((mw) => {
+      const node = document.querySelector(`.skill-node[data-skill="${mw.id}"]`);
+      const nRect = node ? node.getBoundingClientRect() : null;
+      const isLeft = mw.id === "1" || mw.id === "4" || mw.id === "6";
+      const rowIdx = mw.id === "1" || mw.id === "2" ? 0 : mw.id === "4" || mw.id === "3" ? 1 : 2;
+      const tx = nRect ? nRect.left - sRect.left + (isLeft ? 10 : nRect.width - 10) : (isLeft ? 28 : sRect.width - 28);
+      const ty = nRect ? nRect.top - sRect.top + nRect.height * 0.5 : 580 + rowIdx * 90;
+      const sideOffset = isLeft ? -(14 + rowIdx * 9) : 14 + rowIdx * 9;
+      const edgeX = isLeft ? 14 + rowIdx * 10 : sRect.width - (14 + rowIdx * 10);
+      return {
+        x0: jx + (isLeft ? -20 : 20),
+        y0: jy + (rowIdx - 1) * 5,
+        c1x: jx + (isLeft ? -105 : 105) + sideOffset,
+        c1y: jy - 6 + rowIdx * 18,
+        c2x: edgeX,
+        c2y: jy + 150 + rowIdx * 55,
+        x1: tx,
+        y1: ty,
+        isLeft,
+      };
+    });
+  };
 
   const triggerAllCableBounce = (strength = 1) => {
     headCableRuntime.forEach((c, i) => {
@@ -256,6 +312,9 @@
     skillWireRuntime.forEach((w, i) => {
       w.springV += (i % 2 === 0 ? -1 : 1) * 440 * strength;
     });
+    mobileWireRuntime.forEach((m, i) => {
+      m.springV += (i % 2 === 0 ? -1 : 1) * 360 * strength;
+    });
   };
 
   const pluckSkillCable = (skillId) => {
@@ -263,11 +322,16 @@
     if (item) {
       item.springV -= 520;
     }
+    const mItem = mobileWireRuntime.find((m) => m.id === skillId);
+    if (mItem) {
+      mItem.springV -= 420;
+    }
   };
 
   const renderCablesAt = (t, dt, isStatic = false) => {
     const stiffness = 145;
     const damping = 6.2;
+    const isMobileView = window.innerWidth <= 760;
     const stepSpring = (item) => {
       if (isStatic) return;
       const accel = -stiffness * item.springY - damping * item.springV;
@@ -291,6 +355,22 @@
         c.sleeve.setAttribute("transform", `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${(pt.angle - 90).toFixed(1)})`);
       }
     });
+
+    if (isMobileView && mobileWireRuntime.length) {
+      if (!mobileWireGeom.length) measureMobileWires();
+      mobileWireRuntime.forEach((m, idx) => {
+        stepSpring(m);
+        const g = mobileWireGeom[idx];
+        if (!g) return;
+        const b = isStatic ? 0 : Math.sin(t * 2.3 + m.spec.phase) * 7 + m.springY * 0.08;
+        const sx = isStatic ? 0 : Math.cos(t * 1.8 + m.spec.phase) * 5;
+        const dMain = `M${g.x0.toFixed(1)} ${g.y0.toFixed(1)} C${(g.c1x + sx).toFixed(1)} ${(g.c1y + b).toFixed(1)}, ${(g.c2x - sx).toFixed(1)} ${(g.c2y + b * 0.7).toFixed(1)}, ${g.x1.toFixed(1)} ${g.y1.toFixed(1)}`;
+        m.paths.forEach((p) => p.setAttribute("d", dMain));
+        const dSec = `M${g.x0.toFixed(1)} ${(g.y0 + 3).toFixed(1)} C${(g.c1x - sx * 0.9).toFixed(1)} ${(g.c1y + 12 + b * 1.2).toFixed(1)}, ${(g.c2x + sx).toFixed(1)} ${(g.c2y - 6 + b).toFixed(1)}, ${g.x1.toFixed(1)} ${(g.y1 + 2).toFixed(1)}`;
+        m.sec.setAttribute("d", dSec);
+      });
+      return;
+    }
 
     skillWireRuntime.forEach((w) => {
       stepSpring(w);
@@ -499,7 +579,9 @@
     animateSkillCounter(nextOpen ? 6 : 0);
     if (nextOpen) {
       shockwave = 1;
+      measureMobileWires();
       triggerAllCableBounce(1);
+      if (typeof wakeMainLoop === "function") wakeMainLoop();
     } else {
       arsenal.classList.remove("has-hover");
       skillNodes.forEach((n) => {
@@ -718,7 +800,8 @@
 
   const resize = () => {
     const rect = hero.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = rect.width <= 760;
+    dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     width = Math.max(1, Math.floor(rect.width));
     height = Math.max(1, Math.floor(rect.height));
     canvas.width = Math.floor(width * dpr);
@@ -731,7 +814,9 @@
       actx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
+    mobileWireGeom = [];
     measureMorphTarget();
+    measureMobileWires();
     computeScrollTarget();
   };
 
@@ -813,15 +898,17 @@
     actx.clearRect(0, 0, width, height);
 
     const maxDim = Math.max(width, height);
-    const gx = (0.5 + smoothX * 0.04) * width;
-    const gy = (0.44 + smoothY * 0.03) * height;
-    const gRad = actx.createRadialGradient(gx, gy, 0, gx, gy, maxDim * 0.45);
-    gRad.addColorStop(0, "rgba(244, 58, 3, 0.14)");
-    gRad.addColorStop(1, "rgba(11, 9, 8, 0)");
-    actx.fillStyle = gRad;
-    actx.beginPath();
-    actx.arc(gx, gy, maxDim * 0.45, 0, Math.PI * 2);
-    actx.fill();
+    if (width > 760) {
+      const gx = (0.5 + smoothX * 0.04) * width;
+      const gy = (0.44 + smoothY * 0.03) * height;
+      const gRad = actx.createRadialGradient(gx, gy, 0, gx, gy, maxDim * 0.45);
+      gRad.addColorStop(0, "rgba(244, 58, 3, 0.14)");
+      gRad.addColorStop(1, "rgba(11, 9, 8, 0)");
+      actx.fillStyle = gRad;
+      actx.beginPath();
+      actx.arc(gx, gy, maxDim * 0.45, 0, Math.PI * 2);
+      actx.fill();
+    }
 
     if (shockwave > 0.005) {
       const progress = 1 - shockwave;
@@ -833,6 +920,8 @@
       actx.stroke();
       shockwave *= Math.pow(0.08, dt);
     }
+
+    if (width <= 760) return;
 
     cyberEmbers.forEach((e) => {
       if (!prefersReducedMotion) {
@@ -877,19 +966,25 @@
 
   const renderFrame = (timeMs, dt) => {
     if (document.body.classList.contains("is-modal-open")) return;
-    if (stage && window.scrollY > stage.offsetHeight + 120) return;
+    if (stage && window.scrollY > stage.offsetHeight + 140) return;
 
     const t = timeMs * 0.001;
+    const isMobileCanvas = width <= 760;
     ctx.clearRect(0, 0, width, height);
 
     if (!prefersReducedMotion) {
-      smoothScrollP += (targetScrollP - smoothScrollP) * 0.165;
+      smoothScrollP += (targetScrollP - smoothScrollP) * 0.18;
       applyScrollChoreography(smoothScrollP);
     }
 
-    if (smoothScrollP > 0.96) {
-      if (arsenal && arsenal.classList.contains("is-open")) {
-        renderCablesAt(t, dt, false);
+    const isOpenArsenal = Boolean(arsenal && arsenal.classList.contains("is-open"));
+    if (isOpenArsenal) {
+      renderCablesAt(t, dt, false);
+    }
+
+    if (smoothScrollP > 0.94) {
+      if (isOpenArsenal && shockwave > 0.005) {
+        renderArsenalBg(t, dt);
       }
       return;
     }
@@ -908,19 +1003,21 @@
       el.style.setProperty("--py", `${(smoothY * depth * 0.5).toFixed(2)}px`);
     });
 
-    const maxDim = Math.max(width, height);
-    blobs.forEach((b, idx) => {
-      const bx = (b.x + Math.sin(t * 0.28 + idx * 1.7) * 0.08 + smoothX * 0.04) * width;
-      const by = (b.y + Math.cos(t * 0.24 + idx * 2.1) * 0.07 + smoothY * 0.04) * height;
-      const br = b.r * maxDim;
-      const grad = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-      grad.addColorStop(0, b.color);
-      grad.addColorStop(1, "rgba(244, 58, 3, 0)");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fill();
-    });
+    if (!isMobileCanvas) {
+      const maxDim = Math.max(width, height);
+      blobs.forEach((b, idx) => {
+        const bx = (b.x + Math.sin(t * 0.28 + idx * 1.7) * 0.08 + smoothX * 0.04) * width;
+        const by = (b.y + Math.cos(t * 0.24 + idx * 2.1) * 0.07 + smoothY * 0.04) * height;
+        const br = b.r * maxDim;
+        const grad = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+        grad.addColorStop(0, b.color);
+        grad.addColorStop(1, "rgba(244, 58, 3, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
 
     const cursorX = (0.5 + smoothX) * width;
     const cursorY = (0.5 + smoothY) * height;
@@ -984,7 +1081,9 @@
     }
 
     const nearPts = [];
-    particles.forEach((p) => {
+    const activeCount = isMobileCanvas ? Math.min(16, particles.length) : particles.length;
+    for (let idx = 0; idx < activeCount; idx += 1) {
+      const p = particles[idx];
       if (!prefersReducedMotion) {
         p.y += p.speedY * dt;
         p.x += (p.speedX + Math.sin(t * 0.8 + p.phase) * 0.006) * dt;
@@ -1039,10 +1138,10 @@
         ctx.lineTo(px, py + arm);
         ctx.stroke();
       }
-    });
+    }
 
     // Delicate constellation lines connecting particles illuminated near the cursor
-    if (nearPts.length > 1) {
+    if (!isMobileCanvas && nearPts.length > 1) {
       ctx.save();
       ctx.lineWidth = 0.85;
       for (let i = 0; i < nearPts.length; i += 1) {
@@ -1062,9 +1161,6 @@
     }
 
     renderArsenalBg(t, dt);
-    if (arsenal && arsenal.classList.contains("is-open")) {
-      renderCablesAt(t, dt, false);
-    }
   };
 
   if (prefersReducedMotion) {
@@ -1073,12 +1169,34 @@
     return;
   }
 
+  let mainRaf = null;
   let lastTime = performance.now();
+
+  const shouldRunLoop = () => {
+    if (document.body.classList.contains("is-modal-open")) return false;
+    if (stage && window.scrollY > stage.offsetHeight + 140 && Math.abs(targetScrollP - smoothScrollP) < 0.001) {
+      return false;
+    }
+    return true;
+  };
+
   const loop = (now) => {
+    mainRaf = null;
     const dt = Math.min((now - lastTime) * 0.001, 0.05);
     lastTime = now;
     renderFrame(now, dt);
-    requestAnimationFrame(loop);
+    if (shouldRunLoop()) {
+      mainRaf = requestAnimationFrame(loop);
+    }
   };
-  requestAnimationFrame(loop);
+
+  function wakeMainLoop() {
+    if (mainRaf !== null) return;
+    lastTime = performance.now();
+    mainRaf = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("scroll", wakeMainLoop, { passive: true });
+  window.addEventListener("resize", wakeMainLoop, { passive: true });
+  wakeMainLoop();
 })();

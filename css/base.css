@@ -115,6 +115,9 @@ img {
   .glass-nav__inner {
     padding: 4px;
     gap: 2px;
+    background: rgba(18, 13, 12, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .glass-nav__link {
