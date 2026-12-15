@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="30%" cy="24%" r="76%">
+      <stop offset="0%" stop-color="#2e130c" />
+      <stop offset="58%" stop-color="#110b09" />
+      <stop offset="100%" stop-color="#080605" />
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff6b35" />
+      <stop offset="100%" stop-color="#f63b05" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark Cyber-Editorial Badge Base -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#bgGlow)" stroke="url(#accentGrad)" stroke-width="3.2" />
+
+  <!-- Bold Cream "P" Stem & Bowl (pure vector paths so fonts never break) -->
+  <path
+    d="M15 17H28.5C35.4 17 40 21.1 40 27.5C40 33.9 35.4 38 28.5 38H22.2V47H15V17ZM22.2 23.2V31.8H28.1C31.1 31.8 32.8 30.2 32.8 27.5C32.8 24.8 31.1 23.2 28.1 23.2H22.2Z"
+    fill="#FEF9E3"
+  />
+
+  <!-- Vibrant Orange Play-Cut Accent Wedge -->
+  <path
+    d="M42.5 30.2L52.5 38.5L42.5 46.8V30.2Z"
+    fill="url(#accentGrad)"
+  />
+  <!-- Small signature editorial orange dot -->
+  <circle cx="47.5" cy="21" r="3.4" fill="#FF7E4D" />
+</svg>
