@@ -1,8 +1,9 @@
 # Raw unused source footage (~550 MB) — trimmed web-ready versions live in assets/work/media/
 Best Works/
 
-# Local generated LinkedIn showcase video (keep outside static web repo)
+# Local generated LinkedIn showcase videos (keep outside static web repo)
 Pranav_Singh_Portfolio_Walkthrough_20s.mp4
+Pranav_Singh_Portfolio_Walkthrough_Full_60fps.mp4
 
 # OS & editor artifacts
 .DS_Store
